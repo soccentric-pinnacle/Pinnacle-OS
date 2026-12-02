@@ -3,7 +3,7 @@
 # =============================================================================
 
 # --- Image names -------------------------------------------------------------
-.DEFAULT_GOAL := help
+.DEFAULT_GOAL := all
 
 KAS_IMAGE        ?= imx93frdm-kas:latest
 SDK_IMAGE        ?= imx93frdm-sdk:latest
