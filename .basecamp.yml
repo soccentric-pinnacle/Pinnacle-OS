@@ -1,0 +1,6 @@
+# Basecamp pipeline. Stages run in order; the first failure stops the run.
+version: 1
+
+stages:
+  - name: build
+    run: make build
