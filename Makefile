@@ -13,7 +13,9 @@ ESDK_IMAGE       ?= imx93frdm-esdk:latest
 KAS_VERSION      ?= 4.5
 
 # Yocto image recipe built by build / sdk / esdk / rebuild-image targets
-IMAGE_TARGET     ?= pinnacle-image
+IMAGE_TARGET     ?= pinnacle-image-production pinnacle-image-ivv
+# Image that `make swu` packages (pinnacle-image-ivv for an IV&V update).
+SWU_IMAGE        ?= pinnacle-image-production
 
 # OTA package version (overridable: make swu SWU_VERSION=1.2.3)
 SWU_VERSION      ?= $(shell date +%Y%m%d%H%M)
@@ -234,13 +236,13 @@ ensure-esdk-image: ## Run esdk-image chain only when image is absent
 ## Build the Yocto image for the selected BOARD (default target)
 build: ensure-image kas-container-script ## Build Yocto SD card image for BOARD
 	@mkdir -p $(BUILD_DIR) $(DL_DIR) $(SSTATE_DIR)
-	$(KAS_RUN) build $(KAS_CONFIG)
+	$(KAS_RUN) build $(KAS_CONFIG) $(foreach t,$(IMAGE_TARGET),--target $(t))
 	@$(MAKE) --no-print-directory deploy-images DEPLOY_TS=$(DEPLOY_TS)
 
 ## Clean sstate for the image recipe then rebuild (use after adding packages)
 rebuild-image: ensure-image kas-container-script ## cleansstate image recipe, then rebuild
 	$(KAS_RUN) shell $(KAS_CONFIG) -c "bitbake -c cleansstate $(IMAGE_TARGET)"
-	$(KAS_RUN) build $(KAS_CONFIG)
+	$(KAS_RUN) build $(KAS_CONFIG) $(foreach t,$(IMAGE_TARGET),--target $(t))
 	@$(MAKE) --no-print-directory deploy-images DEPLOY_TS=$(DEPLOY_TS)
 
 ## Interactive shell inside the KAS build container
@@ -268,7 +270,7 @@ esdk: ensure-image kas-container-script ## Build extensible SDK     → deploy/e
 ## Usage: make swu   or   make swu SWU_VERSION=1.2.3
 swu: build ## Build .swu OTA package  [SWU_VERSION=YYYYMMDDHHMM]
 	$(eval ROOTFS := $(shell find $(BUILD_DIR)/tmp/deploy/images/$(MACHINE) \
-	    -name "pinnacle-image-$(MACHINE)*.rootfs.ext4" \
+	    -name "$(SWU_IMAGE)-$(MACHINE)*.rootfs.ext4" \
 	    -o -name "imx-image-core-$(MACHINE)*.rootfs.ext4" 2>/dev/null \
 	    | sort -V | tail -1))
 	@test -n "$(ROOTFS)" || \

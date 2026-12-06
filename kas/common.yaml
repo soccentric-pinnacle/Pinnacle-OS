@@ -12,7 +12,9 @@ header:
     - repos/pinnacle-instrumentation.yaml
 
 distro: fsl-imx-fb
-target: pinnacle-image
+target:
+  - pinnacle-image-production
+  - pinnacle-image-ivv
 
 local_conf_header:
   base: |
