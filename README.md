@@ -45,3 +45,12 @@ Use the top-level Makefile for Kas/container builds, SDK generation, and patch-h
 
 - A successful metadata parse or image build does not establish boot, peripheral support, secure update, rollback, or recovery.
 - The audit's bootloader-level A/B limitations remain part of the current status.
+
+## License
+
+Dual licensed.
+
+- **AGPL-3.0-only:** free for personal use, education, research and prototyping. You can also ship it if you publish your source as the [AGPL](LICENSE) requires.
+- **Production license:** for products that keep their source closed, contact info@soccentric.com.
+
+Third-party code in this repository keeps its own license.
