@@ -8,3 +8,8 @@ stages:
     run: make setup
   - name: build
     run: make build
+  - name: test
+    run: 'echo "not applicable: this repository has no automated tests"'
+  - name: lint
+    run: 'echo "not applicable: this repository has no linter configured"'
+    allow_failure: true
